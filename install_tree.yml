@@ -1,0 +1,9 @@
+---
+- name: installation of tree
+  hosts: localhost
+  become: true
+  tasks:
+  - name: install tree
+    ansible.builtin.dnf:
+      name: tree # package name
+      state: present # install a tree command

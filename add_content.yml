@@ -1,0 +1,10 @@
+# Day-1
+---
+- name: create a file and add an content
+  hosts: localhost
+  become: true
+  tasks: 
+  - name: create a file tcs.txt and add a project name
+    ansible.builtin.copy:
+    dest: /home/ec2-user/tcs.txt
+    content: "project name: FCT"

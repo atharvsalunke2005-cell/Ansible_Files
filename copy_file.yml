@@ -1,0 +1,9 @@
+---
+- name: copy the file
+  hosts: localhost
+  become: true
+  tasks:
+  - name: copy file to destination
+    ansible.builtin.copy:
+      src: /root/capgemini.txt
+      dest: /home/ec2-user/project

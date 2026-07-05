@@ -1,0 +1,56 @@
+# deploying php application using 2 tier architecture 
+---
+- name: Installation on webserver
+  hosts: webserver
+  become: true
+  vars:
+   pkg:
+    - php
+    - nginx
+    - php-fpm
+   svc:
+    - nginx
+    - php-fpm
+   file_path: /usr/share/nginx/html/index.php
+  tasks:
+  # installation
+  - name: install web and application package
+    ansible.builtin.dnf:
+      name: "{{pkg}}"
+      state: present
+  # start and enable services
+  - name: start and enable services
+    ansible.builtin.systemd_service:
+      name: "{{items}}"
+      state: started
+      enabled: true
+    loop: "{{svc}}"
+  # deployment
+  - name: deploy php application
+    ansible.builtin.copy:
+      dest: "{{file_path}}"
+      content: |
+       <?php
+       phpinfo();
+       ?>
+# installation on dbserver
+- name: installation on dbserver
+  hosts: dbserver
+  become: true
+  vars: 
+   db_pkg: mariadb105-server
+   db_svc: mariadb
+   db_name: FCT
+  tasks:
+  - name: installation on db
+    ansible.builtin.dnf:
+      name: "{{db_pkg}}"
+      state: present
+  - name: start and enable db
+    ansible.builtin.systemd_service:
+      name: "{{db_svc}}"
+      state: started
+      enabled: true
+  - name: create a database
+    ansible.builtin.shell: |
+      mysql -u root -e "CREATE DATABASE IF NOT EXISTS {{db_name}};"

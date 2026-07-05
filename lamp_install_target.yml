@@ -1,0 +1,30 @@
+---
+- name: installation of lamp on target
+  hosts: targetserver
+  become: true
+  vars:
+    pkg:
+     - httpd
+     - php
+     - php-fpm
+     - mariadb105-server
+    svc:
+     - httpd
+     - php-fpm
+     - mariadb
+    file_path: /var/www/html/index.html
+  tasks:
+  - name: installation 
+    ansible.builtin.dnf:
+      name: "{{pkg}}"
+      state: present
+  - name: start and enable
+    ansible.builtin.systemd_service:
+      name: "{{item}}"
+      state: started
+      enabled: true
+    loop: "{{svc}}"
+  - name: deployment
+    ansible.builtin.copy:
+      dest: "{{file_path}}"
+      content: <h1>Ansible with variable on target server<h1>

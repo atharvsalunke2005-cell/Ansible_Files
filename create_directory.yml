@@ -1,0 +1,9 @@
+---
+- name: create a directory 
+  hosts: localhost
+  become: true
+  tasks:
+  - name: creating a directory in give path
+    ansible.builtin.file:
+      path: /home/ec2-user/project
+      state: directory

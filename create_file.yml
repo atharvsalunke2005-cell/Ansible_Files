@@ -1,0 +1,10 @@
+# Day-1
+---
+- name: create a file
+  hosts: localhost 
+  become: true
+  tasks:
+  - name: create a file named as fct.txt
+    ansible.builtin.file:
+      path: /root/fct.txt
+      state: touch

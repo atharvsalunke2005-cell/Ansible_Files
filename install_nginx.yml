@@ -1,0 +1,9 @@
+---
+- name: installation of nginx
+  hosts: localhost
+  become: true
+  tasks:
+  - name: install nginx
+    ansible.builtin.dnf:
+      name: nginx
+      state: present
